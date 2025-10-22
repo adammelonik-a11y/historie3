@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oplevelser</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #e0e0e0;
+      color: #000000;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2 {
+      color: #000000;
+      text-align: center;
+      margin: 0 0 20px;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 4.5rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    p {
+      max-width: 800px;
+      line-height: 1.7;
+      text-align: center;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      margin-bottom: 25px;
+      transition: transform 0.3s ease;
+    }
+
+    /* Gør de to første billeder større OG centrer dem */
+    .large-img {
+      width: 120%;
+      max-width: none;
+      transform: scale(1.05);
+      margin-left: auto;
+      margin-right: auto;
+      display: block;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(40, 40, 40, 0.9);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-sizing: border-box;
+    }
+
+    .nav-left {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-left button {
+      padding: 8px 14px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: color 0.2s ease, border-bottom 0.2s ease;
+    }
+
+    .nav-left button:hover {
+      color: #ddd;
+      border-bottom: 2px solid #fff;
+    }
+
+    .nav-right {
+      font-family: "Courier New", monospace;
+      color: #f4f4f4;
+      text-shadow: 0 0 8px #484848;
+      letter-spacing: 2px;
+      font-size: 1.4rem;
+      white-space: nowrap;
+    }
+
+    .content {
+      padding-top: 100px;
+    }
+
+    section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 10%;
+      box-sizing: border-box;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.8rem;
+      }
+
+      h2 {
+        font-size: 1.6rem;
+      }
+
+      .nav-left {
+        justify-content: center;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 20px;
+      }
+
+      .nav-right {
+        font-size: 1.1rem;
+      }
+
+
+
+    }
+  </style>
+</head>
+
+<body>
+  <div class="navbar">
+    <div class="nav-left">
+      <button onclick="openAndClose('modstand.html')">Modstand</button>
+      <button onclick="openAndClose('SWOON.html')">Dagligdagens Udfordringer</button>
+      <button onclick="openAndClose('GUNNERS.html')">Oplevelse</button>
+      <button onclick="openAndClose('haab.html')">Håb</button>
+    </div>
+    <div class="nav-right">
+      <span id="timer">00:00:00</span>
+    </div>
+  </div>
+
+  <script>
+    function openAndClose(url) {
+      window.open(url, '_blank');
+      window.close();
+    }
+  </script>
+
+  <div class="content">
+    <section class="active">
+      <h1>Oplevelser</h1>
+      <p>Under den tyske besættelse af Danmark oplevede folk tiden meget forskelligt.</p>
+    </section>
+
+    <section>
+      <img src="images/12.jpg" alt="Barn under besættelsen">
+      <h2>Børn</h2>
+      <p>For børnene virkede krigen både spændende og skræmmende. De så tyske soldater på gaden, oplevede mørklægning om aftenen og hørte deres forældre tale om mærkelige ting.</p>
+    </section>
+
+    <section>
+      <img src="images/standard_retsopgoeret_i_Danmark.jpg" alt="Modstandsfolk i Danmark">
+      <h2>Modstandsmand</h2>
+      <p>De personerne i modstandsbevægelsen levede et farligt liv. Om dagen arbejdede de som almindelige personer, men om natten udførte de sabotage mod tyskerne.</p>
+    </section>
+
+    <section>
+      <img src="images/eva.jpg" alt="Jøder flygter til Sverige">
+      <h2>Jøder i Danmark</h2>
+      <p>Da tyskerne begyndte at arrestere jøder i 1943, måtte mange flygte. Nogle danskere hjalp dem over Øresund til Sverige.</p>
+    </section>
+
+    <section>
+      <video controls width="500" style="border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+        <source src="images/KLAIRE2.mp4" type="video/mp4">
+        Din browser er ikke god.
+      </video>
+    </section>
+  </div>
+
+  <script>
+    const timerEl = document.getElementById('timer');
+    let seconds = 0;
+    setInterval(() => {
+      seconds++;
+      const hrs = Math.floor(seconds / 3600);
+      const mins = Math.floor((seconds % 3600) / 60);
+      const secs = seconds % 60;
+      timerEl.textContent =
+        String(hrs).padStart(2,'0') + ':' +
+        String(mins).padStart(2,'0') + ':' +
+        String(secs).padStart(2,'0');
+    }, 1000);
+
+    const sections = document.querySelectorAll('section');
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if (sectionTop < triggerBottom) {
+          section.classList.add('active');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+</body>
+</html>
